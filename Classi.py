@@ -4,7 +4,7 @@
 class pennarello:
     colore="grigio"
     testo="Pen start"
-    lunghezza=12
+    __lunghezza=12
 
 
     #costruttore
@@ -13,7 +13,7 @@ class pennarello:
         self.testo=testoRicevuto
 
     def riepilogo(self):
-        return self.colore + "-" + self.testo + "-" + str(self.lunghezza)
+        return self.colore + "-" + self.testo + "-" + str(self.__lunghezza)
 
 
 
@@ -56,11 +56,59 @@ for penna in scatola:
     print(penna.riepilogo(), penna.controllaTestoLunghezza())
 
 
-
-pennaNera.lunghezza=21
+print("----------dettagli scatola-----------")
+pennaNera.lunghezzaMia=21
+print(pennaNera.lunghezzaMia)
+pennaRossa.lunghezzaMia=56
+print(pennaRossa.lunghezzaMia)
 for penna in scatola:
-    #print(penna.riepilogo(), penna.controllaTestoLunghezza())
+    print(penna.riepilogo(), penna.controllaTestoLunghezza())
     print(penna)
 
 print("-----------------")
 print(pennaNera)
+
+
+
+
+print("----------gestione ereditarietà----------")
+class appartamento:
+    mq=0
+    citta=""
+    indirizzo= ""
+
+    def __init__(self,mqRicevuti,cittaRicevuta,indirizzoRicevuto):
+        self.mq=mqRicevuti
+        self.citta=cittaRicevuta
+        self.indirizzo=indirizzoRicevuto
+
+
+    def riepilogo(self):
+        return self.citta +"-"+self.indirizzo +"-"+ str(self.mq)
+        
+
+
+flaminio = appartamento(80,"Roma","Via Flaminia, 5")
+print(flaminio.riepilogo())
+
+
+
+class villa(appartamento):
+    #citta=""
+    #indirizzo=""
+    #mq=0
+    trattativa=""
+
+    def __init__(self,trattativa,citta,mq,indirizzo):
+        super().__init__(mq,citta,indirizzo)#costruttore della classe padre
+        self.trattativa=trattativa
+
+    def totaleVilla(self):
+        return self.riepilogo() + "-" + self.trattativa
+        
+
+
+
+eur= villa("Privata","Roma",240,"Viale Europa, 55")
+print(eur.riepilogo())
+print(eur.totaleVilla())
