@@ -39,4 +39,27 @@ filetesto.close()
 fileletto= open("C:\\Disco_D\\Python_14_12_2026\\prova.txt","r") 
 
 print(fileletto.readline())
+fileletto.close()
+
+
+#gestiamo un file csv
+import csv  #built in
+
+
+#consente di eseguire un blocco di codice, mediante la creazione di
+#oggetti la cui vita, finisce quando si chiude il blocco
+with open("C:\\Disco_D\\Python_14_12_2026\\FattureVirgola.csv","r") as readCSV  :
+    print(type(readCSV))
+    datiLetti = csv.reader(readCSV)
+    print(type(datiLetti))
+    for rigaLetta in datiLetti:
+        print(rigaLetta)
+        print(type(rigaLetta))
+
+#print(readCSV)
+
+
+        
+
+
 
